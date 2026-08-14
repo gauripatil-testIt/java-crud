@@ -3,6 +3,9 @@ package com.techverito.crud.service;
 import com.techverito.crud.model.Product;
 import com.techverito.crud.repository.ProductRepository;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
@@ -34,5 +37,27 @@ public class ProductService {
 
     public boolean delete(int id) {
         return repository.delete(id);
+    }
+
+    public int exportProductsToCsv(String csvFilePath) throws IOException {
+        List<Product> products = getAll();
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(csvFilePath))) {
+            writer.write("id,name,price,quantity");
+            writer.newLine();
+
+            for (Product p : products) {
+                writer.write(p.getId() + "," + toCsv(p.getName()) + "," + p.getPrice() + "," + p.getQuantity());
+                writer.newLine();
+            }
+        }
+
+        return products.size();
+    }
+
+    private String toCsv(String value) {
+        if (value == null) return "";
+        String escaped = value.replace("\"", "\"\"");
+        return "\"" + escaped + "\"";
     }
 }

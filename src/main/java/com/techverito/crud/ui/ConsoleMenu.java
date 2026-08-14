@@ -31,7 +31,8 @@ public class ConsoleMenu {
                 case 3 -> viewProduct();
                 case 4 -> updateProduct();
                 case 5 -> deleteProduct();
-                case 6 -> { System.out.println("Goodbye!"); running = false; }
+                case 6 -> exportProductsToCsv();
+                case 7 -> { System.out.println("Goodbye!"); running = false; }
                 default -> System.out.println("Invalid option. Try again.");
             }
         }
@@ -45,7 +46,8 @@ public class ConsoleMenu {
                 3. View product by ID
                 4. Update product
                 5. Delete product
-                6. Exit""");
+                6. Export products to CSV
+                7. Exit""");
     }
 
     private void createProduct() {
@@ -107,6 +109,21 @@ public class ConsoleMenu {
         int id = readInt("Product ID to delete: ");
         boolean deleted = service.delete(id);
         System.out.println(deleted ? "Product deleted." : "Product with ID " + id + " not found.");
+    }
+
+    private void exportProductsToCsv() {
+        System.out.println("\n-- Export Products to CSV --");
+        String path = readString("CSV file path (e.g., products.csv): ");
+        if (path == null || path.isBlank()) {
+            System.out.println("Error: CSV file path cannot be empty.");
+            return;
+        }
+        try {
+            int exported = service.exportProductsToCsv(path.trim());
+            System.out.println("Exported " + exported + " product(s) to: " + path.trim());
+        } catch (Exception e) {
+            System.out.println("Error exporting CSV: " + e.getMessage());
+        }
     }
 
     private String readString(String prompt) {
