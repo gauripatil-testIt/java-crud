@@ -1,5 +1,4 @@
+com/techverito/crud/repository/ProductRepository.class
 com/techverito/crud/Main.class
 com/techverito/crud/model/Product.class
-com/techverito/crud/repository/ProductRepository.class
-com/techverito/crud/ui/ConsoleMenu.class
 com/techverito/crud/service/ProductService.class

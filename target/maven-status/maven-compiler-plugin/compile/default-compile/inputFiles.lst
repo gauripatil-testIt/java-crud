@@ -1,5 +1,6 @@
+/Users/techverito/java-crud/src/main/java/com/techverito/crud/controller/ProductController.java
 /Users/techverito/java-crud/src/main/java/com/techverito/crud/Main.java
-/Users/techverito/java-crud/src/main/java/com/techverito/crud/model/Product.java
 /Users/techverito/java-crud/src/main/java/com/techverito/crud/repository/ProductRepository.java
+/Users/techverito/java-crud/src/main/java/com/techverito/crud/model/Product.java
+/Users/techverito/java-crud/src/main/java/com/techverito/crud/dto/ProductRequest.java
 /Users/techverito/java-crud/src/main/java/com/techverito/crud/service/ProductService.java
-/Users/techverito/java-crud/src/main/java/com/techverito/crud/ui/ConsoleMenu.java
